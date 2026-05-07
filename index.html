@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projeto de Vida - Objetivos e Metas</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f3f5f9;
+      color: #1f2937;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .header {
+      background: linear-gradient(90deg, #6ea1ff 0%, #123c8c 100%);
+      color: white;
+      border-radius: 20px;
+      padding: 26px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.10);
+    }
+    .header h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+    }
+    .header p {
+      margin: 0;
+      line-height: 1.5;
+      color: rgba(255,255,255,0.92);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: white;
+      border: 1px solid #d9e1ef;
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 22px;
+      color: #0f172a;
+    }
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      color: #123c8c;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: Arial, Helvetica, sans-serif;
+      background: white;
+    }
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+    .field { margin-bottom: 14px; }
+    .hint {
+      font-size: 13px;
+      color: #64748b;
+      margin-top: -6px;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+    .info-box {
+      background: #eff6ff;
+      border-left: 5px solid #2f67d8;
+      border-radius: 14px;
+      padding: 14px;
+      color: #334155;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .goal-card {
+      border: 1px solid #d9e1ef;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+      background: #fbfdff;
+    }
+    .goal-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .goal-title strong {
+      color: #0f172a;
+      font-size: 18px;
+    }
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .primary { background: #2563eb; color: white; }
+    .dark { background: #0f172a; color: white; }
+    .secondary { background: white; color: #334155; border: 1px solid #cbd5e1; }
+    .danger { background: #fee2e2; color: #991b1b; }
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .result-box {
+      background: #f8fafc;
+      border: 1px solid #d9e1ef;
+      border-radius: 16px;
+      padding: 16px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      min-height: 120px;
+    }
+    .pill {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1d4ed8;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+    .small-text {
+      font-size: 13px;
+      color: #64748b;
+      line-height: 1.5;
+    }
+    @media (max-width: 900px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .header h1 { font-size: 26px; }
+    }
+    @media print {
+      body { background: white; }
+      .container { max-width: 100%; padding: 0; }
+      .buttons, .remove-goal { display: none !important; }
+      .card, .goal-card { box-shadow: none; break-inside: avoid; }
+      .header { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Projeto de Vida: Objetivos e Metas</h1>
+      <p>Planeje seus objetivos de curto, médio e longo prazo, organize metas e transforme intenção em ação. A proposta segue a lógica do livro: estado atual, estado desejado, prioridades, resultados e plano de ação.</p>
+    </div>
+
+    <div class="card">
+      <h2>Identificação</h2>
+      <div class="grid-3">
+        <div class="field">
+          <label for="nome">Nome do aluno(a)</label>
+          <input id="nome" type="text" placeholder="Digite seu nome" />
+        </div>
+        <div class="field">
+          <label for="ra">RA</label>
+          <input id="ra" type="text" placeholder="Digite seu RA" />
+        </div>
+        <div class="field">
+          <label for="turma">Turma</label>
+          <input id="turma" type="text" placeholder="Digite sua turma" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>1. Estado Atual e Estado Desejado</h2>
+      <div class="info-box">Antes de definir metas, é importante reconhecer onde você está hoje e onde deseja chegar. O estado desejado representa aquilo que você almeja para sua vida pessoal e profissional.</div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="estadoAtual">Como está sua vida hoje?</label>
+          <textarea id="estadoAtual" placeholder="Descreva seu estado atual: desafios, rotina, pontos fortes e pontos que precisam de melhoria."></textarea>
+        </div>
+        <div class="field">
+          <label for="estadoDesejado">Onde você deseja chegar?</label>
+          <textarea id="estadoDesejado" placeholder="Descreva seu estado desejado: sonhos, resultados esperados e mudanças que deseja realizar."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Ressignificação da Trajetória</h2>
+      <div class="info-box">A ressignificação da trajetória ajuda a transformar experiências e desafios em aprendizado, fortalecendo a consciência sobre a própria caminhada.</div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="trajetoria">Quais experiências marcaram sua trajetória?</label>
+          <textarea id="trajetoria" placeholder="Descreva experiências, situações ou momentos importantes da sua vida."></textarea>
+        </div>
+        <div class="field">
+          <label for="aprendizados">Quais aprendizados você leva dessas experiências?</label>
+          <textarea id="aprendizados" placeholder="Explique o que aprendeu e como isso pode contribuir para suas decisões futuras."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Mapeamento do Estado Atual</h2>
+      <div class="info-box">O mapeamento do estado atual permite reconhecer com sinceridade como está sua vida hoje nas dimensões Ser, Fazer e Ter.</div>
+      <div class="grid-3">
+        <div class="field">
+          <label for="ser">Dimensão SER</label>
+          <textarea id="ser" placeholder="Quem é você? Quais valores, sentimentos e comportamentos fazem parte da sua vida hoje?"></textarea>
+        </div>
+        <div class="field">
+          <label for="fazer">Dimensão FAZER</label>
+          <textarea id="fazer" placeholder="O que você tem feito? Como estão suas ações, rotina e atividades?"></textarea>
+        </div>
+        <div class="field">
+          <label for="ter">Dimensão TER</label>
+          <textarea id="ter" placeholder="O que você possui hoje em relação à vida material, estrutura e recursos?"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4. Prioridades do Projeto de Vida</h2>
+      <div class="hint">Escolha as áreas que mais precisam de atenção neste momento.</div>
+      <div class="grid-3">
+        <div class="field">
+          <label for="prioridade1">Prioridade 1</label>
+          <select id="prioridade1"></select>
+        </div>
+        <div class="field">
+          <label for="prioridade2">Prioridade 2</label>
+          <select id="prioridade2"></select>
+        </div>
+        <div class="field">
+          <label for="prioridade3">Prioridade 3</label>
+          <select id="prioridade3"></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>5. Objetivos e Metas</h2>
+      <div class="info-box">Resultado é aquilo que você deseja alcançar. Tarefa é aquilo que você precisa fazer para chegar ao resultado. Por isso, primeiro defina o objetivo; depois organize as ações.</div>
+      <div id="goalsArea"></div>
+      <div class="buttons">
+        <button class="primary" onclick="addGoal()">Adicionar objetivo</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>6. Estado Desejado e Plano de Ação</h2>
+      <div class="info-box">O estado desejado representa aquilo que você deseja construir para sua vida. Para isso, é necessário definir direção, propósito, estratégias e possíveis ajustes ao longo do caminho.</div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="direcao">Em direção a que você está indo?</label>
+          <textarea id="direcao" placeholder="Descreva o resultado ou estado desejado que pretende alcançar."></textarea>
+        </div>
+        <div class="field">
+          <label for="motivo">Por que isso é importante para você?</label>
+          <textarea id="motivo" placeholder="Explique os valores e motivos que sustentam esse objetivo."></textarea>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="estrategia">Como você pretende chegar lá?</label>
+          <textarea id="estrategia" placeholder="Explique estratégias, ações e caminhos possíveis."></textarea>
+        </div>
+        <div class="field">
+          <label for="contingencia">E se algo der errado?</label>
+          <textarea id="contingencia" placeholder="Descreva possíveis ajustes, alternativas ou plano de contingência."></textarea>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="primeiraAcao">Qual será sua primeira ação prática?</label>
+          <textarea id="primeiraAcao" placeholder="Descreva uma ação simples que você pode iniciar ainda esta semana."></textarea>
+        </div>
+        <div class="field">
+          <label for="revisao">Quando você irá revisar seu plano?</label>
+          <textarea id="revisao" placeholder="Ex.: semanalmente, mensalmente, ao final do módulo, a cada 30 dias."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Resumo do Planejamento</h2>
+      <div class="buttons">
+        <button class="primary" onclick="generateSummary()">Gerar resumo</button>
+        <button class="dark" onclick="window.print()">Gerar PDF</button>
+        <button class="secondary" onclick="downloadTxt()">Baixar relatório</button>
+        <button class="danger" onclick="clearAll()">Limpar tudo</button>
+      </div>
+      <div id="summary" class="result-box" style="margin-top: 16px;">Clique em “Gerar resumo” para visualizar seu planejamento.</div>
+      <p class="small-text">Este instrumento é educacional e tem como objetivo apoiar a reflexão, a definição de prioridades e o planejamento pessoal.</p>
+    </div>
+  </div>
+
+  <script>
+    const pilares = [
+      "Espiritualidade",
+      "Família",
+      "Relação Conjugal",
+      "Saúde e Bem-Estar",
+      "Social e Lazer",
+      "Financeiro",
+      "Profissional",
+      "Desenvolvimento Pessoal",
+      "Realização e Propósito",
+      "Equilíbrio Emocional"
+    ];
+
+    const prazos = ["Curto prazo", "Médio prazo", "Longo prazo"];
+    let goalCount = 0;
+
+    function fillPrioritySelects() {
+      ["prioridade1", "prioridade2", "prioridade3"].forEach(id => {
+        const select = document.getElementById(id);
+        select.innerHTML = '<option value="">Selecione uma área</option>';
+        pilares.forEach(p => {
+          const option = document.createElement("option");
+          option.value = p;
+          option.textContent = p;
+          select.appendChild(option);
+        });
+      });
+    }
+
+    function addGoal() {
+      goalCount++;
+      const area = document.getElementById("goalsArea");
+      const card = document.createElement("div");
+      card.className = "goal-card";
+      card.id = `goal-${goalCount}`;
+      card.innerHTML = `
+        <div class="goal-title">
+          <strong>Objetivo ${goalCount}</strong>
+          <button class="danger remove-goal" onclick="removeGoal(${goalCount})">Remover</button>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label>Área da vida</label>
+            <select id="goalArea-${goalCount}">${pilares.map(p => `<option value="${p}">${p}</option>`).join("")}</select>
+          </div>
+          <div class="field">
+            <label>Prazo</label>
+            <select id="goalTime-${goalCount}">${prazos.map(p => `<option value="${p}">${p}</option>`).join("")}</select>
+          </div>
+          <div class="field">
+            <label>Data ou período desejado</label>
+            <input id="goalDate-${goalCount}" type="text" placeholder="Ex.: até dezembro de 2026" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Objetivo</label>
+          <textarea id="goalText-${goalCount}" placeholder="O que você deseja alcançar?"></textarea>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Por que esse objetivo é importante?</label>
+            <textarea id="goalWhy-${goalCount}" placeholder="Explique o sentido deste objetivo para sua vida."></textarea>
+          </div>
+          <div class="field">
+            <label>Como você saberá que está avançando?</label>
+            <textarea id="goalMeasure-${goalCount}" placeholder="Defina uma forma de acompanhar seu progresso."></textarea>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Quais recursos você já possui?</label>
+            <textarea id="goalResources-${goalCount}" placeholder="Conhecimentos, pessoas, tempo, dinheiro, materiais, experiências."></textarea>
+          </div>
+          <div class="field">
+            <label>Quais obstáculos podem aparecer?</label>
+            <textarea id="goalRisks-${goalCount}" placeholder="Descreva dificuldades, riscos ou situações que podem atrapalhar."></textarea>
+          </div>
+        </div>
+        <div class="field">
+          <label>Ações necessárias</label>
+          <textarea id="goalActions-${goalCount}" placeholder="Liste as principais ações para alcançar esse objetivo."></textarea>
+        </div>
+      `;
+      area.appendChild(card);
+    }
+
+    function removeGoal(id) {
+      const card = document.getElementById(`goal-${id}`);
+      if (card) card.remove();
+    }
+
+    function getValue(id) {
+      const el = document.getElementById(id);
+      return el ? el.value.trim() : "";
+    }
+
+    function generateSummary() {
+      const goals = document.querySelectorAll(".goal-card");
+      let text = "PROJETO DE VIDA – PLANEJAMENTO DE OBJETIVOS E METAS\n\n";
+      text += `Aluno(a): ${getValue("nome") || "Não informado"}\n`;
+      text += `RA: ${getValue("ra") || "Não informado"}\n`;
+      text += `Turma: ${getValue("turma") || "Não informada"}\n\n`;
+      text += "RESSIGNIFICAÇÃO DA TRAJETÓRIA\n";
+      text += `Experiências marcantes: ${getValue("trajetoria") || "Não informado"}\n`;
+      text += `Aprendizados: ${getValue("aprendizados") || "Não informado"}\n\n`;
+
+      text += "MAPEAMENTO DO ESTADO ATUAL\n";
+      text += `SER: ${getValue("ser") || "Não informado"}\n`;
+      text += `FAZER: ${getValue("fazer") || "Não informado"}\n`;
+      text += `TER: ${getValue("ter") || "Não informado"}\n\n`;
+
+      text += "ESTADO ATUAL\n" + (getValue("estadoAtual") || "Não informado") + "\n\n";
+      text += "ESTADO DESEJADO\n" + (getValue("estadoDesejado") || "Não informado") + "\n\n";
+      text += "PRIORIDADES\n";
+      text += `1. ${getValue("prioridade1") || "Não informada"}\n`;
+      text += `2. ${getValue("prioridade2") || "Não informada"}\n`;
+      text += `3. ${getValue("prioridade3") || "Não informada"}\n\n`;
+      text += "OBJETIVOS E METAS\n";
+
+      if (goals.length === 0) {
+        text += "Nenhum objetivo cadastrado.\n\n";
+      } else {
+        goals.forEach((goal, index) => {
+          const id = goal.id.replace("goal-", "");
+          text += `\nObjetivo ${index + 1}\n`;
+          text += `Área: ${getValue(`goalArea-${id}`) || "Não informada"}\n`;
+          text += `Prazo: ${getValue(`goalTime-${id}`) || "Não informado"}\n`;
+          text += `Data/período: ${getValue(`goalDate-${id}`) || "Não informado"}\n`;
+          text += `Objetivo: ${getValue(`goalText-${id}`) || "Não informado"}\n`;
+          text += `Importância: ${getValue(`goalWhy-${id}`) || "Não informada"}\n`;
+          text += `Acompanhamento: ${getValue(`goalMeasure-${id}`) || "Não informado"}\n`;
+          text += `Recursos: ${getValue(`goalResources-${id}`) || "Não informado"}\n`;
+          text += `Obstáculos: ${getValue(`goalRisks-${id}`) || "Não informado"}\n`;
+          text += `Ações necessárias: ${getValue(`goalActions-${id}`) || "Não informadas"}\n`;
+        });
+      }
+
+      text += "\nESTADO DESEJADO E DIREÇÃO\n";
+      text += `Em direção a que estou indo: ${getValue("direcao") || "Não informado"}\n`;
+      text += `Por que estou indo: ${getValue("motivo") || "Não informado"}\n`;
+      text += `Como chegar lá: ${getValue("estrategia") || "Não informado"}\n`;
+      text += `E se algo der errado: ${getValue("contingencia") || "Não informado"}\n\n`;
+
+      text += "PLANO DE AÇÃO\n";
+      text += `Primeira ação prática: ${getValue("primeiraAcao") || "Não informada"}\n`;
+      text += `Revisão do plano: ${getValue("revisao") || "Não informada"}\n`;
+
+      document.getElementById("summary").textContent = text;
+      return text;
+    }
+
+    function downloadTxt() {
+      const content = generateSummary();
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "projeto_de_vida_objetivos_metas.txt";
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function clearAll() {
+      if (!confirm("Deseja limpar todas as informações preenchidas?")) return;
+      document.querySelectorAll("input, textarea").forEach(el => el.value = "");
+      document.querySelectorAll("select").forEach(el => el.selectedIndex = 0);
+      document.getElementById("goalsArea").innerHTML = "";
+      document.getElementById("summary").textContent = "Clique em “Gerar resumo” para visualizar seu planejamento.";
+      goalCount = 0;
+      addGoal();
+    }
+
+    fillPrioritySelects();
+    addGoal();
+  </script>
+</body>
+</html>
